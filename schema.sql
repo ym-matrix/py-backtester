@@ -1,8 +1,7 @@
 CREATE TABLE IF NOT EXISTS instruments(
-    symbol TEXT PRIMARY KEY,
+    ticker TEXT PRIMARY KEY,
     asset TEXT,
-    exchange TEXT,
-    ticker TEXT
+    exchange TEXT
 )
 
 CREATE TABLE IF NOT EXISTS market_data(
@@ -39,4 +38,15 @@ CREATE TABLE IF NOT EXISTS backtest_run(
         entry_timestamp INTEGER,
         exit_timestamp INTEGER,        
         profit_loss REAL,
+        run_id INTEGER,
+        quantity INTEGER,
+        FOREIGN KEY (run_id) REFERENCES backtest_run(run_id)
+    )
+    CREATE TABLE IF NOT EXISTS equity_curve(
+        run_id INTEGER ,
+        date INTEGER,
+        equity REAL,
+        drawdown REAL,
+        PRIMARY KEY(run_id,date)
+        FORIEGN KEY (run_id) REFERENCES backtest_run(run_id)
     )
