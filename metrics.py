@@ -22,6 +22,8 @@ def CAGR(equity:pd.Series) -> float:
     if len(equity)<2:
         raise ValueError("Equity must have two data points to calculate results.")
 
-    CAGR=(equity.iloc[-1]/equity.iloc[0])**(1/year_length)-1)
+    year=len(equity)/TRADING_DAYS
+    CAGR=(equity.iloc[-1]/equity.iloc[0])**(1/year)-1
     return CAGR
+   
 
