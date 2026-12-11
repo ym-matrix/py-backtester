@@ -31,6 +31,9 @@ CREATE TABLE IF NOT EXISTS backtest_run(
     ticker TEXT NOT NULL,
     max_drawdown REAL,
     num_trades INTEGER,
+    risk_free_rate REAL,
+    win_rate REAL,
+    total_return  REAL,
     FOREIGN KEY (ticker) REFERENCES instruments (ticker)
 );
 
