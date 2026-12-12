@@ -1,5 +1,6 @@
 import pandas as pd
 from metrics import compute_all, daily_drawdown
+from strategies import sma_crossover
 
 TRADE_COLUMNS=["entry_date","exit_date","quantity","pnl","entry_price","exit_price"]
 
@@ -31,7 +32,7 @@ def run_backtester(prices,initial_capital=100000,fast=20,slow=50,
 
     df = prices.sort_values("date").reset_index(drop=True)
 
-    df["Position"]=sma_crossover(df,slow,fast)
+    df["Position"]=sma_crossover(df,fast,slow)
     df["ret"]=df["close"].pct_change().fillna(0)
     df["trade_flag"]=df["Position"].diff().abs().fillna(df["Positon"].abs())
     df["Strategy_ret"]=df["Position"]*df["ret"]-df["trade_flag"]*fee_pct
