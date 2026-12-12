@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS backtest_run(
         exit_price REAL,
         entry_date TEXT,
         exit_date TEXT,
-        profit_loss REAL,
+        pnl REAL,
         run_id INTEGER,
         quantity INTEGER,
         FOREIGN KEY (run_id) REFERENCES backtest_run(run_id)
