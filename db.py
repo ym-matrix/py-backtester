@@ -23,7 +23,7 @@ def create_table(connection):
     connection.commit()
 
 def main():
-    connection=get_connection("backtester.db")
+    connection=get_connection("Stocks.db")
     try:
         create_table(connection)
 

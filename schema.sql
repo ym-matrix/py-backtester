@@ -21,8 +21,8 @@ CREATE TABLE IF NOT EXISTS backtest_run(
     run_id INTEGER PRIMARY KEY AUTOINCREMENT,
     initial_capital REAL,
     final_capital REAL,
-    start_date TEXT,
-    end_date TEXT,
+    entry_date TEXT,
+    exit_date TEXT,
     strategy_name TEXT NOT NULL,
     CAGR REAL,
     sharpe_ratio REAL, 
@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS backtest_run(
         exit_date TEXT,
         pnl REAL,
         run_id INTEGER,
-        quantity INTEGER,
+        quantity REAL,
         FOREIGN KEY (run_id) REFERENCES backtest_run(run_id)
     );
 
