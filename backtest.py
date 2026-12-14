@@ -27,7 +27,7 @@ def extract_trades(fee_pct,df):
 
         return pd.DataFrame(trades,COLUMNS=TRADE_COLUMNS)
 
-def run_backtester(prices,initial_capital=100000,fast=20,slow=50,
+def run_backtest(prices,initial_capital=100000,fast=20,slow=50,
                     fee_pct=0.001,risk_free_rate=0.0):
 
     df = prices.sort_values("date").reset_index(drop=True)
