@@ -82,7 +82,28 @@ def save_run(connection,ticker,initial_capital,final_capital,fee_pct,strategy_na
         [(run_id, d, float(e), float(dd))
          for d, e, dd in zip(df["date"], df["equity"], df["drawdown"])],
     )
-    
-
-    connection.commit()
     return run_id
+
+
+def add_instruments(connection,ticker,asset='equity',exchange='NSE'):
+    connection.execute(
+    """INSERT INTO instruments
+    (ticker,asset,exchange)
+    VALUES (?,?,?)"""
+    [(ticker,asset,exchange)]
+    )
+    connection.commit()
+
+def insert_prices(connection,df):
+    rows = [
+        (row["ticker"], row["date"], row["open"], row["close"],
+         row["high"], row["low"], row["volume"])
+        for row in df.iterrows()
+    ]
+    connection.executemany(
+        """INSERT OR IGNORE INTO market_data
+        (ticker,date,open,close,high,low,volume)
+        VALUES (?,?,?,?,?,?,?)""",
+        rows,
+    )
+    connection.commit()
