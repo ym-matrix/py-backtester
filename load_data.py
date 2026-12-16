@@ -3,7 +3,7 @@ import pandas as pd
 from db import get_connection,add_instruments,insert_prices
 
 BASE_DIR=Path(__file__).parent  
-DATA_DIR=BASE_DIR/'stocks.data'
+DATA_DIR=BASE_DIR/'stocks-data'
 
 def load(connection,path):
     ticker=path.stem
